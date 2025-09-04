@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # MySQL
+  # MySQL with a case-insensitive collation
   mysql_ci:
     image: mysql:8.0
     container_name: mysql_ci_db
@@ -11,9 +11,12 @@ services:
       MYSQL_DATABASE: collation_test
     ports:
       - "3306:3306"
-    command: --default-authentication-plugin=mysql_native_password --collation-server=utf8mb4_unicode_ci --character-set-server=utf8mb4
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --collation-server=utf8mb4_unicode_ci
+      - --character-set-server=utf8mb4
 
-  # PostgreSQL
+  # PostgreSQL with a case-sensitive collation
   postgres_cs:
     image: postgres:14
     container_name: postgres_cs_db
@@ -22,6 +25,7 @@ services:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
       POSTGRES_DB: collation_test
+      LC_COLLATE: "C"
+      LC_CTYPE: "C"
     ports:
       - "5432:5432"
-    command: postgres -c lc_collate="C" -c lc_ctype="C"
