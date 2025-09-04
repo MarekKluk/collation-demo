@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # MySQL
+  mysql_ci:
+    image: mysql:8.0
+    container_name: mysql_ci_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: collation_test
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=mysql_native_password --collation-server=utf8mb4_unicode_ci --character-set-server=utf8mb4
+
+  # PostgreSQL
+  postgres_cs:
+    image: postgres:14
+    container_name: postgres_cs_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: collation_test
+    ports:
+      - "5432:5432"
+    command: postgres -c lc_collate="C" -c lc_ctype="C"
